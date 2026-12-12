@@ -1,0 +1,149 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import { Image } from 'astro:assets';
+import whatsapp from '../../assets/img/whatsapp.png';
+import { faqPageSchema, jsonLd } from '../../utils/seo';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const pageTitle = '補習社 Meta 廣告點做？英語補習中心查詢由 50 個做到 224 個';
+const pageDescription =
+	'補習社落 Facebook／Instagram 廣告，重點係家長查詢，唔係曝光。2xWin 英語補習中心案例：3 個月，開始訊息對話由 50 次升到 224 次，每次成本由 HK$347.93 降到 HK$135.88。唔綁約、唔抽佣，先免費診斷。';
+
+const whatsappHref =
+	'https://api.whatsapp.com/send/?phone=85252232817&text=%E6%83%B3%E6%9F%A5%E8%A9%A2%E3%80%8C%E7%B7%9A%E4%B8%8A%E5%BB%A3%E5%91%8A%E3%80%8D%E6%9C%8D%E5%8B%99&type=phone_number&app_absent=0';
+
+const figures = [
+	'最初：開始訊息對話 50 次，每次訊息對話開始成本 HK$347.93，總支出 HK$17,396.40',
+	'之後：開始訊息對話 224 次，每次訊息對話開始成本 HK$135.88，總支出 HK$30,437.83',
+	'時間：3 個月',
+];
+
+const problems = [
+	{
+		title: '受眾太闊，錢使喺唔會報名嘅人身上',
+		text: '補習係地區生意，家長通常揀屋企或學校附近。受眾唔收窄到服務範圍同啱嘅家長年齡層，曝光好多，查詢好少。',
+	},
+	{
+		title: '素材講課程，冇講家長痛點',
+		text: '家長㩒入嚟，係因為小朋友成績、專注力或者升學壓力有問題。素材只講「課程特色」，冇講中家長擔心嘅嘢，就好難有人開口問。',
+	},
+	{
+		title: '有查詢，冇人跟進',
+		text: '廣告帶到家長入 WhatsApp，但覆得慢、冇試堂安排、冇跟進，查詢一樣會流失。廣告同跟進要一齊睇，唔可以淨係睇後台數字。',
+	},
+];
+
+const cooperation = [
+	'固定服務費，每月 HK$3,800 起，唔抽佣',
+	'唔綁合約，單月收費：唔啱隨時停',
+	'帳戶自己睇：廣告費使咗去邊、查詢有幾多，你自己入去睇到',
+	'先免費診斷，啱先合作：先幫你睇一次廣告帳戶、受眾同文案',
+];
+
+const faqs = [
+	{
+		question: '補習社落 Meta 廣告，睇咩數字先啱？',
+		answer: '睇家長查詢量同每個查詢成本，唔好淨係睇曝光。曝光高但冇人 WhatsApp 查詢，廣告費一樣係白使。',
+	},
+	{
+		question: '2xWin 有冇補習社案例？',
+		answer:
+			'有一個英語補習中心案例已公開喺網站：3 個月內，開始訊息對話由 50 次升到 224 次，每次成本由 HK$347.93 降到 HK$135.88。過往案例唔代表保證結果。',
+	},
+	{
+		question: '補習社廣告受眾點揀？',
+		answer: '補習係地區生意，受眾要收窄到服務範圍同啱嘅家長年齡層，唔好全港亂投，錢會使喺唔會報名嘅人身上。',
+	},
+	{
+		question: '收費點計，要唔要簽長約？',
+		answer: '固定服務費每月 HK$3,800 起，唔抽佣，唔綁合約，單月收費。合作之前先免費診斷，睇完先決定。',
+	},
+];
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+	<script type="application/ld+json" set:html={jsonLd(faqPageSchema(faqs))} />
+
+	<section class="pt-32 pb-20 bg-electric-yellow/10 border-b-4 border-black">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<Breadcrumbs
+				items={[
+					{ name: '首頁', path: '/' },
+					{ name: '服務', path: '/services/meta-ads' },
+					{ name: '補習社 Meta 廣告', path: '/services/tutorial-centre-meta-ads' },
+				]}
+			/>
+			<div class="max-w-4xl">
+				<h1 class="font-display font-black text-4xl md:text-6xl leading-[1.15] mb-8 reveal">
+					補習社 Meta 廣告點做？<br />
+					<span class="bg-electric-yellow px-2 text-charcoal">英語補習中心查詢由 50 個做到 224 個</span>
+				</h1>
+				<p class="text-xl md:text-2xl text-charcoal/80 leading-relaxed reveal">
+					補習社落 Meta 廣告，最重要唔係曝光有幾多，係有幾多家長真係開口查詢。曝光再高，冇人 WhatsApp 問課程、問試堂，廣告費都係白使。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">一個英語補習中心嘅真實數字</h2>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed mb-8">
+					以下係 2xWin 一個英語補習中心客戶已公開嘅 Meta 廣告後台數字：
+				</p>
+				<ul class="space-y-4">
+					{figures.map((item) => (
+						<li class="neo-brutalism-card p-6 text-lg leading-relaxed">{item}</li>
+					))}
+				</ul>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed mt-8">
+					即係查詢量升咗，每個查詢嘅成本同時降咗。呢個係過往案例，唔代表保證結果，每間補習社嘅地區、課程同競爭都唔同。
+				</p>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">補習社廣告常見三個問題</h2>
+				<ol class="space-y-8 list-none">
+					{problems.map((item, index) => (
+						<li class="neo-brutalism-card p-6">
+							<h3 class="font-display font-black text-2xl mb-4">{index + 1}. {item.title}</h3>
+							<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed">{item.text}</p>
+						</li>
+					))}
+				</ol>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">2xWin 點合作</h2>
+				<ul class="space-y-4">
+					{cooperation.map((item) => (
+						<li class="neo-brutalism-card p-6 text-lg leading-relaxed">{item}</li>
+					))}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24 bg-aqua-mint border-y-4 border-black">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<p class="text-xl md:text-2xl mb-12 text-charcoal/90 leading-relaxed reveal">
+				你間補習社廣告有曝光冇查詢？WhatsApp 我哋做免費診斷，睇完先決定，唔綁約、唔抽佣。
+			</p>
+			<div class="flex justify-center reveal">
+				<a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="neo-brutalism-button bg-charcoal text-white text-xl py-5 px-8 flex items-center space-x-4">
+					<Image src={whatsapp} alt="WhatsApp" class="w-8 h-8" />
+					<span>WhatsApp 我哋做免費診斷</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24 bg-light-gray">
+		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+			<h2 class="font-display font-black text-3xl md:text-5xl text-center mb-16 reveal">FAQ</h2>
+			<FAQAccordion items={faqs} />
+		</div>
+	</section>
+</Layout>
