@@ -1,0 +1,143 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import { Image } from 'astro:assets';
+import whatsapp from '../../assets/img/whatsapp.png';
+import { faqPageSchema, jsonLd } from '../../utils/seo';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const pageTitle = 'Meta 合作夥伴同認證係咩？廣告公司講嘅係咪真';
+const pageDescription =
+	'廣告公司成日講 Meta 合作夥伴、Meta 認證，係咩意思？點分真假、點自己查證，呢篇講清楚。2xWin：唔綁約、唔抽佣、帳戶自己睇，先免費診斷。';
+
+const whatsappHref =
+	'https://api.whatsapp.com/send/?phone=85252232817&text=%E6%83%B3%E6%9F%A5%E8%A9%A2%E3%80%8C%E7%B7%9A%E4%B8%8A%E5%BB%A3%E5%91%8A%E3%80%8D%E6%9C%8D%E5%8B%99&type=phone_number&app_absent=0';
+
+const checks = [
+	{
+		label: '問佢攞證明',
+		text: '正規嘅公司會俾到你睇徽章同資格證明，唔會閃閃縮縮。',
+	},
+	{
+		label: '睇徽章係咪官方樣式',
+		text: '自己畫嘅「認證」圖案，同官方徽章係兩回事。',
+	},
+	{
+		label: '問清楚邊個操作你嘅廣告',
+		text: '公司有資格，唔等於幫你落廣告嗰個人有經驗。問邊個負責、做過邊啲行業。',
+	},
+	{
+		label: '最重要：帳戶係咪你自己嘅',
+		text: '有冇認證都好，廣告帳戶應該喺你自己名下，你隨時入去睇到廣告費使咗去邊。帳戶喺代理手上，你連查證嘅機會都冇。',
+	},
+];
+
+const faqs = [
+	{
+		question: 'Meta 合作夥伴同 Meta 認證有咩分別？',
+		answer:
+			'合作夥伴係公司層面資格，Meta 按投放量、成效同合規紀錄審批；認證係個人考試資格，證明操作人員通過 Meta 專業考試。一個講公司，一個講個人。',
+	},
+	{
+		question: '點知廣告公司嘅 Meta 資格係咪真？',
+		answer:
+			'問佢攞徽章同資格證明，睇係咪官方樣式，再問清楚邊個負責操作你嘅廣告。最重要係廣告帳戶要喺你自己名下，隨時睇到。',
+	},
+	{
+		question: '有 Meta 認證就保證廣告有效？',
+		answer: '唔保證。認證代表達到基本門檻，廣告成效仲要睇產品、價錢、文案同覆客速度。保證有單嘅講法反而要小心。',
+	},
+	{
+		question: '2xWin 點收費？',
+		answer: '服務費每月 HK$3,800 起，固定服務費，唔抽佣，唔綁合約，單月收費，帳戶自己睇，先免費診斷。',
+	},
+];
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+	<script type="application/ld+json" set:html={jsonLd(faqPageSchema(faqs))} />
+
+	<section class="pt-32 pb-20 bg-electric-yellow/10 border-b-4 border-black">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<Breadcrumbs
+				items={[
+					{ name: '首頁', path: '/' },
+					{ name: '服務', path: '/services/meta-ads' },
+					{ name: 'Meta 合作夥伴同認證', path: '/services/meta-business-partner' },
+				]}
+			/>
+			<div class="max-w-4xl">
+				<h1 class="font-display font-black text-4xl md:text-6xl leading-[1.15] mb-8 reveal">
+					Meta 合作夥伴同認證係咩？<br />
+					<span class="bg-electric-yellow px-2 text-charcoal">廣告公司講嘅係咪真</span>
+				</h1>
+				<p class="text-xl md:text-2xl text-charcoal/80 leading-relaxed reveal">
+					搵廣告公司嗰陣，你會成日見到「Meta 合作夥伴」「Meta 認證」呢啲字。佢哋係咩意思？同你有咩關係？點知係咪真？
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">兩個唔同嘅嘢</h2>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed mb-6">
+					<strong class="font-black">Meta Business Partner（合作夥伴）</strong>係公司層面嘅資格。Meta 會按公司嘅廣告投放量、成效同合規紀錄，決定一間公司係咪合資格做合作夥伴。唔係俾錢就買到，亦唔係自己寫上去就算。
+				</p>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed mb-6">
+					<strong class="font-black">Meta 認證（Certification）</strong>係個人層面嘅考試資格，證明操作廣告嘅人通過咗 Meta 嘅專業考試，識用廣告管理員、識設定受眾同追蹤。
+				</p>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed">
+					簡單講：合作夥伴講公司，認證講個人。兩個都真，先至完整。
+				</p>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">點自己查證？</h2>
+				<ol class="space-y-4 list-none">
+					{checks.map((item, index) => (
+						<li class="neo-brutalism-card p-6 text-lg leading-relaxed">
+							{index + 1}. <strong class="font-black">{item.label}</strong>：{item.text}
+						</li>
+					))}
+				</ol>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">認證唔等於保證有單</h2>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed">
+					有合作夥伴資格同認證，代表公司同操作人員達到 Meta 嘅基本門檻，唔代表保證查詢同銷售。廣告有冇效，仲要睇你嘅產品、價錢、文案同覆客速度。邊間公司保證有單，你反而要小心。
+				</p>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">2xWin 嘅做法</h2>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed">
+					唔綁約、唔抽佣、固定服務費每月 HK$3,800 起、廣告帳戶自己睇。合作之前先免費診斷，睇完你而家嘅廣告先決定。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24 bg-aqua-mint border-y-4 border-black">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<p class="text-xl md:text-2xl mb-12 text-charcoal/90 leading-relaxed reveal">
+				想知你而家嘅廣告設定有冇問題？WhatsApp 我哋做免費診斷。
+			</p>
+			<div class="flex justify-center reveal">
+				<a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="neo-brutalism-button bg-charcoal text-white text-xl py-5 px-8 flex items-center space-x-4">
+					<Image src={whatsapp} alt="WhatsApp" class="w-8 h-8" />
+					<span>WhatsApp 我哋做免費診斷</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24 bg-light-gray">
+		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+			<h2 class="font-display font-black text-3xl md:text-5xl text-center mb-16 reveal">FAQ</h2>
+			<FAQAccordion items={faqs} />
+		</div>
+	</section>
+</Layout>

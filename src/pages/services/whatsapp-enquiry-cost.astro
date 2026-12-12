@@ -1,0 +1,141 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import { Image } from 'astro:assets';
+import whatsapp from '../../assets/img/whatsapp.png';
+import { faqPageSchema, jsonLd } from '../../utils/seo';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const pageTitle = 'WhatsApp 廣告查詢成本幾多先合理？香港中小企點判斷';
+const pageDescription =
+	'Meta WhatsApp 廣告一個查詢成本幾多先合理？冇統一數字，要用你嘅毛利去計。2xWin 已公開案例：英語補習每查詢 HK$135.88、醫美 HK$164.44。唔綁約、唔抽佣，先免費診斷。';
+
+const whatsappHref =
+	'https://api.whatsapp.com/send/?phone=85252232817&text=%E6%83%B3%E6%9F%A5%E8%A9%A2%E3%80%8C%E7%B7%9A%E4%B8%8A%E5%BB%A3%E5%91%8A%E3%80%8D%E6%9C%8D%E5%8B%99&type=phone_number&app_absent=0';
+
+const cases = [
+	'英語補習中心：每查詢成本由 HK$347.93 降到 HK$135.88，查詢由 50 個升到 224 個（3 個月）',
+	'醫美行業：每查詢成本由 HK$528.51 降到 HK$164.44，查詢由 27 個升到 75 個（2 個月）',
+];
+
+const causes = [
+	{ label: '用 Boosting 推帖', text: '買到曝光，買唔到查詢' },
+	{ label: '受眾設定錯', text: '打錯地區、年齡，錢使咗喺唔係你客嘅人身上' },
+	{ label: '文案答唔到客人問題', text: '價錢、效果、下一步，講唔清就冇人㩒' },
+	{ label: '覆客太慢', text: '查詢嚟到隔幾個鐘先覆，客人已經走咗' },
+];
+
+const faqs = [
+	{
+		question: 'WhatsApp 廣告一個查詢成本幾多先合理？',
+		answer:
+			'冇統一數字，要用毛利計：每查詢成本乘以幾多個查詢成交一單，再同每單毛利比較。2xWin 已公開案例入面，英語補習每查詢 HK$135.88、醫美 HK$164.44，係個別案例數字，唔代表保證。',
+	},
+	{
+		question: '查詢成本越平越好？',
+		answer: '唔一定。平但唔係你嘅客，查詢再多都冇用。要睇查詢質素同成交率，唔係淨睇成本。',
+	},
+	{
+		question: '點解我嘅廣告有曝光冇查詢？',
+		answer: '常見原因係用 Boosting 推帖、受眾設定錯、文案答唔到客人問題，或者覆客太慢。免費診斷會逐樣幫你睇。',
+	},
+	{
+		question: '2xWin 點收費？',
+		answer: '服務費每月 HK$3,800 起，固定服務費，唔抽佣，唔綁合約，單月收費，帳戶自己睇。',
+	},
+];
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+	<script type="application/ld+json" set:html={jsonLd(faqPageSchema(faqs))} />
+
+	<section class="pt-32 pb-20 bg-electric-yellow/10 border-b-4 border-black">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<Breadcrumbs
+				items={[
+					{ name: '首頁', path: '/' },
+					{ name: '服務', path: '/services/meta-ads' },
+					{ name: 'WhatsApp 查詢成本', path: '/services/whatsapp-enquiry-cost' },
+				]}
+			/>
+			<div class="max-w-4xl">
+				<h1 class="font-display font-black text-4xl md:text-6xl leading-[1.15] mb-8 reveal">
+					WhatsApp 廣告查詢成本幾多先合理？<br />
+					<span class="bg-electric-yellow px-2 text-charcoal">香港中小企點判斷</span>
+				</h1>
+				<p class="text-xl md:text-2xl text-charcoal/80 leading-relaxed reveal">
+					好多老闆問：WhatsApp 廣告一個查詢，成本幾多先算合理？老實答：冇統一數字。補習、醫美、零售，每個查詢值幾多錢完全唔同。用人哋嘅數字嚟判斷自己嘅廣告，係最常見嘅錯誤。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">合理唔合理，用毛利計，唔係用感覺</h2>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed mb-6">判斷方法好簡單：</p>
+				<p class="neo-brutalism-card p-6 text-lg md:text-xl leading-relaxed mb-8">
+					<strong class="font-black">每查詢成本 × 幾多個查詢先成交一個 × 你嘅毛利</strong>
+				</p>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed mb-6">
+					例如你每單毛利 HK$2,000，5 個查詢成交 1 單，咁每個查詢成本去到 HK$400 都仲有得做。相反，每單毛利得 HK$300，查詢成本 HK$150 已經好危險。
+				</p>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed">
+					所以先計你自己盤數，先知查詢成本貴唔貴。
+				</p>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">參考：2xWin 已公開案例</h2>
+				<ul class="space-y-4">
+					{cases.map((item) => (
+						<li class="neo-brutalism-card p-6 text-lg leading-relaxed">{item}</li>
+					))}
+				</ul>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed mt-8">
+					呢啲係個別案例嘅後台數字，唔代表保證結果，亦唔係行業標準。你嘅行業、地區同價錢唔同，數字自然唔同。
+				</p>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">查詢成本貴，通常係邊度出事？</h2>
+				<ol class="space-y-4 list-none">
+					{causes.map((item, index) => (
+						<li class="neo-brutalism-card p-6 text-lg leading-relaxed">
+							{index + 1}. <strong class="font-black">{item.label}</strong>：{item.text}
+						</li>
+					))}
+				</ol>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">2xWin 點收費</h2>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed">
+					固定服務費每月 HK$3,800 起，唔抽佣，唔綁合約單月收費，廣告帳戶自己睇。先免費診斷，睇完你而家嘅查詢成本同設定，先決定合唔合作。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24 bg-aqua-mint border-y-4 border-black">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<p class="text-xl md:text-2xl mb-12 text-charcoal/90 leading-relaxed reveal">
+				想知你嘅查詢成本合唔合理？WhatsApp 我哋做免費診斷，帶埋你嘅毛利同成交率嚟一齊計。
+			</p>
+			<div class="flex justify-center reveal">
+				<a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="neo-brutalism-button bg-charcoal text-white text-xl py-5 px-8 flex items-center space-x-4">
+					<Image src={whatsapp} alt="WhatsApp" class="w-8 h-8" />
+					<span>WhatsApp 我哋做免費診斷</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24 bg-light-gray">
+		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+			<h2 class="font-display font-black text-3xl md:text-5xl text-center mb-16 reveal">FAQ</h2>
+			<FAQAccordion items={faqs} />
+		</div>
+	</section>
+</Layout>
