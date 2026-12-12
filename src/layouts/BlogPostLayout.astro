@@ -16,10 +16,11 @@ interface Props {
   modifiedTime?: string;
 }
 
-const { title, date, image = withBase('/og.jpg'), author = "Double Win Marketing", description, publishedTime, modifiedTime } = Astro.props;
+const { title, date, image = withBase('/og.jpg'), author = "Jacky Ma", description, publishedTime, modifiedTime } = Astro.props;
 
-/** Visible revision line only when the recorded revision is a different day. */
-const showUpdated = Boolean(publishedTime && modifiedTime && modifiedTime !== publishedTime);
+/** Last-updated date: the recorded revision, otherwise the publish date. */
+const lastUpdated = modifiedTime ?? publishedTime;
+const showDates = Boolean(publishedTime && lastUpdated);
 
 function zhDateFromIso(iso: string): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
@@ -27,7 +28,7 @@ function zhDateFromIso(iso: string): string {
   return `${match[1]}年${Number(match[2])}月${Number(match[3])}日`;
 }
 
-const updatedLabel = showUpdated && modifiedTime ? zhDateFromIso(modifiedTime) : "";
+const updatedLabel = lastUpdated ? zhDateFromIso(lastUpdated) : "";
 
 /** Production absolute URL for a hero src. Strips the GitHub Pages base so OG stays on www. */
 function absoluteCoverUrl(src: string): string {
@@ -58,7 +59,7 @@ const posting = publishedTime
       url: canonicalUrl(Astro.url.pathname),
       image: ogImage,
       datePublished: publishedTime,
-      dateModified: modifiedTime ?? publishedTime,
+      dateModified: lastUpdated,
     })
   : null;
 ---
@@ -87,16 +88,16 @@ const posting = publishedTime
           {title}
         </h1>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-charcoal/80 border-b-4 border-black pb-8">
-          {showUpdated ? (
+          {showDates ? (
             <>
               <time datetime={publishedTime}>發佈：{date}</time>
-              <time datetime={modifiedTime}>更新：{updatedLabel}</time>
+              <time datetime={lastUpdated}>最後更新：{updatedLabel}</time>
             </>
           ) : (
             <span>{date}</span>
           )}
           <span>•</span>
-          <span>{author}</span>
+          <a href={withBase('/about/author')} rel="author" class="underline hover:text-hot-pink">作者：{author}</a>
         </div>
       </header>
 
