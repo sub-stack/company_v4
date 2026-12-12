@@ -1,0 +1,136 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import { Image } from 'astro:assets';
+import whatsapp from '../../assets/img/whatsapp.png';
+import { faqPageSchema, jsonLd } from '../../utils/seo';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const pageTitle = '醫美 Meta 廣告：查詢成本點由 HK$528 降到 HK$164';
+const pageDescription =
+	'醫美／美容院落 Meta 廣告點先有查詢？2xWin 醫美案例：2 個月查詢由 27 個升到 75 個，每查詢成本由 HK$528.51 降到 HK$164.44。唔綁約、唔抽佣，服務費每月 HK$3,800 起，先免費診斷。';
+
+const whatsappHref =
+	'https://api.whatsapp.com/send/?phone=85252232817&text=%E6%83%B3%E6%9F%A5%E8%A9%A2%E3%80%8C%E7%B7%9A%E4%B8%8A%E5%BB%A3%E5%91%8A%E3%80%8D%E6%9C%8D%E5%8B%99&type=phone_number&app_absent=0';
+
+const figures = [
+	'最初：開始訊息對話 27 次，每次成本 HK$528.51，總支出 HK$14,269.64',
+	'之後：開始訊息對話 75 次，每次成本 HK$164.44，總支出 HK$12,332.91',
+	'即係使少咗廣告費，查詢多咗接近兩倍，每查詢成本降咗約 69%',
+];
+
+const problems = [
+	'用 Boosting 推帖：推帖買到曝光同讚，買唔到查詢。查詢廣告要喺廣告管理員設定，以 WhatsApp 對話做目標。',
+	'受眾太闊或太窄：醫美客群要分地區、年齡同意圖，唔係一條廣告打全港所有人。',
+	'文案只講療程名：客人想知嘅係價錢、效果同安唔安全。文案答唔到，佢就唔會㩒 WhatsApp。',
+	'覆客太慢：醫美查詢好講時機，隔幾個鐘先覆，客人已經問咗第二間。',
+];
+
+const cooperation = [
+	'固定服務費每月 HK$3,800 起，唔抽佣，廣告費一蚊唔抽',
+	'唔綁合約，單月收費，唔啱隨時停',
+	'廣告帳戶自己睇，查詢成本同廣告費使咗去邊，你入去就睇到',
+	'先免費診斷，睇完你而家嘅廣告帳戶先決定合唔合作',
+];
+
+const faqs = [
+	{
+		question: '醫美落 Meta 廣告，一個查詢成本幾多先合理？',
+		answer:
+			'冇統一數字，要睇療程價錢同地區。2xWin 已公開醫美案例入面，每查詢成本由 HK$528.51 降到 HK$164.44，係 2 個月嘅變化。過往數字唔代表保證結果。',
+	},
+	{
+		question: 'Boosting 推帖同落廣告有咩分別？',
+		answer:
+			'Boosting 主要買曝光同互動，無法精確篩選人群同以查詢做目標；喺廣告管理員落廣告，可以設定受眾、地區同 WhatsApp 對話目標，先至係為查詢而設。',
+	},
+	{
+		question: '2xWin 醫美廣告服務點收費？',
+		answer: '服務費每月 HK$3,800 起，固定服務費，唔抽佣，唔綁合約，單月收費。廣告費同服務費分開，帳戶自己睇。',
+	},
+	{
+		question: '要唔要俾 IG 密碼你哋？',
+		answer: '唔使。只需要加權限，開始合作時會教你點加，帳戶始終係你自己嘅。',
+	},
+];
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+	<script type="application/ld+json" set:html={jsonLd(faqPageSchema(faqs))} />
+
+	<section class="pt-32 pb-20 bg-electric-yellow/10 border-b-4 border-black">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<Breadcrumbs
+				items={[
+					{ name: '首頁', path: '/' },
+					{ name: '服務', path: '/services/meta-ads' },
+					{ name: '醫美 Meta 廣告', path: '/services/medical-aesthetic-meta-ads' },
+				]}
+			/>
+			<div class="max-w-4xl">
+				<h1 class="font-display font-black text-4xl md:text-6xl leading-[1.15] mb-8 reveal">
+					醫美 Meta 廣告：<br />
+					<span class="bg-electric-yellow px-2 text-charcoal">查詢成本點由 HK$528 降到 HK$164</span>
+				</h1>
+				<p class="text-xl md:text-2xl text-charcoal/80 leading-relaxed reveal">
+					醫美同美容院落 Meta 廣告，最常見嘅問題唔係冇曝光，係有曝光冇查詢，或者查詢成本貴到做唔住。以下係 2xWin 一個已公開嘅醫美案例數字，嚟自 Meta 廣告後台。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">案例：2 個月，查詢成本降三分之二</h2>
+				<ul class="space-y-4">
+					{figures.map((item) => (
+						<li class="neo-brutalism-card p-6 text-lg leading-relaxed">{item}</li>
+					))}
+				</ul>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed mt-8">
+					過往案例數字唔代表保證結果，每間醫美中心嘅療程、價錢同地區都唔同。
+				</p>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">醫美廣告點解成日冇查詢？</h2>
+				<ol class="space-y-4 list-none">
+					{problems.map((item, index) => (
+						<li class="neo-brutalism-card p-6 text-lg leading-relaxed">{index + 1}. {item}</li>
+					))}
+				</ol>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">2xWin 點做</h2>
+				<ul class="space-y-4">
+					{cooperation.map((item) => (
+						<li class="neo-brutalism-card p-6 text-lg leading-relaxed">{item}</li>
+					))}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24 bg-aqua-mint border-y-4 border-black">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<p class="text-xl md:text-2xl mb-12 text-charcoal/90 leading-relaxed reveal">
+				想知你嘅醫美廣告點解有曝光冇查詢？WhatsApp 我哋做免費診斷，睇完先決定。
+			</p>
+			<div class="flex justify-center reveal">
+				<a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="neo-brutalism-button bg-charcoal text-white text-xl py-5 px-8 flex items-center space-x-4">
+					<Image src={whatsapp} alt="WhatsApp" class="w-8 h-8" />
+					<span>WhatsApp 我哋做免費診斷</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24 bg-light-gray">
+		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+			<h2 class="font-display font-black text-3xl md:text-5xl text-center mb-16 reveal">FAQ</h2>
+			<FAQAccordion items={faqs} />
+		</div>
+	</section>
+</Layout>
