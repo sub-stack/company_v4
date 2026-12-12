@@ -1,0 +1,156 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import { Image } from 'astro:assets';
+import whatsapp from '../../assets/img/whatsapp.png';
+import { faqPageSchema, jsonLd } from '../../utils/seo';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const pageTitle = 'Meta 廣告代理收費點計？固定服務費同抽佣有咩分別';
+const pageDescription =
+	'香港 Meta 廣告代理收費點計？2xWin 服務費每月 HK$3,800 起，固定服務費、唔抽佣、唔綁合約單月收費，廣告帳戶自己睇。先免費診斷，啱先合作。';
+
+const whatsappHref =
+	'https://api.whatsapp.com/send/?phone=85252232817&text=%E6%83%B3%E6%9F%A5%E8%A9%A2%E3%80%8C%E7%B7%9A%E4%B8%8A%E5%BB%A3%E5%91%8A%E3%80%8D%E6%9C%8D%E5%8B%99&type=phone_number&app_absent=0';
+
+const fees = [
+	{
+		lead: '固定服務費，每月 HK$3,800 起，唔抽佣',
+		text: '廣告費一蚊唔抽',
+	},
+	{
+		lead: '唔綁合約，單月收費',
+		text: '唔啱隨時停，唔使俾合約綁住幾個月',
+	},
+	{
+		lead: '帳戶自己睇',
+		text: '廣告帳戶透明，廣告費使咗去邊、查詢有幾多，你自己入去睇到',
+	},
+	{
+		lead: '先免費診斷，啱先合作',
+		text: '未合作之前，先幫你睇一次廣告帳戶、受眾同文案',
+	},
+];
+
+const selfCheck = [
+	'我而家嘅廣告費使咗去邊，我睇唔睇到？',
+	'代理收嘅錢，係同我嘅成效有關，定係同我使幾多廣告費有關？',
+	'如果做咗一個月唔啱，我走唔走得？',
+];
+
+const faqs = [
+	{
+		question: '2xWin 嘅 Meta 廣告服務點收費？',
+		answer:
+			'服務費每月 HK$3,800 起，固定服務費，唔抽佣，唔綁合約，單月收費。廣告費同服務費分開，廣告帳戶你自己睇到。',
+	},
+	{
+		question: '實際服務費點決定？',
+		answer:
+			'HK$3,800 起，實際收費睇行業同你而家嘅廣告情況。先免費診斷，睇清楚問題先講實數，唔亂報價。',
+	},
+	{
+		question: '要唔要簽長約？',
+		answer: '唔使。唔綁合約，單月收費，唔啱隨時停。',
+	},
+	{
+		question: '免費診斷睇啲乜？',
+		answer:
+			'幫你睇一次廣告帳戶、受眾同文案，搵出廣告有曝光冇查詢嘅原因。睇完先決定合唔合作。',
+	},
+];
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+	<script type="application/ld+json" set:html={jsonLd(faqPageSchema(faqs))} />
+
+	<section class="pt-32 pb-20 bg-electric-yellow/10 border-b-4 border-black">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<Breadcrumbs
+				items={[
+					{ name: '首頁', path: '/' },
+					{ name: '服務', path: '/services/meta-ads' },
+					{ name: '收費點計', path: '/services/meta-ads-fees' },
+				]}
+			/>
+			<div class="max-w-4xl">
+				<h1 class="font-display font-black text-4xl md:text-6xl leading-[1.15] mb-8 reveal">
+					Meta 廣告代理收費點計？<br />
+					<span class="bg-electric-yellow px-2 text-charcoal">固定服務費同抽佣有咩分別</span>
+				</h1>
+				<p class="inline-block font-display font-black text-2xl md:text-3xl bg-white border-2 border-black px-4 py-3 mb-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] reveal">
+					服務費每月 HK$3,800 起
+				</p>
+				<p class="text-xl md:text-2xl text-charcoal/80 leading-relaxed reveal">
+					香港 Meta 廣告代理嘅收費，主要分兩種：按廣告費抽佣，同固定服務費。2xWin 用固定服務費，服務費每月 HK$3,800 起，唔抽佣，唔綁合約，單月收費。合作之前先免費診斷，睇完先決定。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">抽佣點計，有咩問題？</h2>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed">
+					抽佣即係代理按你嘅廣告費收一個百分比。你廣告費使多啲，代理就收多啲。問題係，代理收入同你嘅查詢、生意冇直接關係，反而同「使幾多廣告費」掛鈎。廣告成效差嘅時候，你最需要嘅係有人幫你慳住使、搵出問題，而唔係一個使多啲就賺多啲嘅收費方式。
+				</p>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">固定服務費點計？</h2>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed mb-8">
+					固定服務費即係合作之前講明一個定額，唔會因為你加大廣告預算而跟住加。廣告費係廣告費，服務費係服務費，兩樣分開，你一開始就知每個月要俾幾多服務費。
+				</p>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed mb-6">2xWin 嘅做法係：</p>
+				<ul class="space-y-4">
+					{fees.map((item) => (
+						<li class="neo-brutalism-card p-6 text-lg leading-relaxed">
+							<strong class="font-display font-black">{item.lead}</strong>：{item.text}
+						</li>
+					))}
+				</ul>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">服務費幾多，點決定？</h2>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed">
+					服務費每月 HK$3,800 起。實際收費睇行業同你而家嘅廣告情況，所以我哋先免費診斷，睇清楚問題喺邊，先講實數，唔亂報價。
+				</p>
+			</div>
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">合作之前，你可以先問自己三條問題</h2>
+				<ol class="space-y-4 list-decimal pl-6 text-lg md:text-xl text-charcoal/90 leading-relaxed">
+					{selfCheck.map((item) => (
+						<li>{item}</li>
+					))}
+				</ol>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed mt-8">
+					三條有一條答唔出，就值得先做一次免費診斷。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24 bg-aqua-mint border-y-4 border-black">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<p class="text-xl md:text-2xl mb-12 text-charcoal/90 leading-relaxed reveal">
+				想知你嘅廣告點解有曝光冇查詢？WhatsApp 我哋做免費診斷，睇完先決定，唔綁約、唔抽佣。
+			</p>
+			<div class="flex justify-center reveal">
+				<a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="neo-brutalism-button bg-charcoal text-white text-xl py-5 px-8 flex items-center space-x-4">
+					<Image src={whatsapp} alt="WhatsApp" class="w-8 h-8" />
+					<span>WhatsApp 我哋做免費診斷</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24 bg-light-gray">
+		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+			<h2 class="font-display font-black text-3xl md:text-5xl text-center mb-16 reveal">FAQ</h2>
+			<FAQAccordion items={faqs} />
+		</div>
+	</section>
+</Layout>
