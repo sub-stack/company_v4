@@ -81,10 +81,29 @@ export function websiteSchema() {
 	};
 }
 
+/** Public author page. The visible name is Jacky Ma; do not add another personal name. */
+export const AUTHOR_PAGE_PATH = "/about/author";
+
 /**
- * BlogPosting for an existing post. Author is the company, never a person.
- * Pass dateModified only when the page has a real revision date; otherwise
- * the caller should reuse datePublished or omit it.
+ * Person node for Jacky Ma. Job title follows the mission page（創辦人）.
+ * The homepage「Meta 官方認證」badge is the company, so this node has no credential.
+ */
+export function authorPerson() {
+	const url = `${SITE_ORIGIN}${AUTHOR_PAGE_PATH}`;
+	return {
+		"@type": "Person" as const,
+		"@id": `${url}#person`,
+		name: "Jacky Ma",
+		url,
+		jobTitle: "創辦人",
+		worksFor: { "@id": `${SITE_ORIGIN}/#organization` },
+	};
+}
+
+/**
+ * BlogPosting for an existing post. Author is Jacky Ma (see /about/author).
+ * dateModified must match the visible「最後更新」: the recorded revision when
+ * the page has one, otherwise the publish date.
  */
 export function blogPostingSchema(post: {
 	headline: string;
@@ -102,13 +121,7 @@ export function blogPostingSchema(post: {
 		image: post.image,
 		datePublished: post.datePublished,
 		...(post.dateModified ? { dateModified: post.dateModified } : {}),
-		author: {
-			"@type": "Organization",
-			"@id": `${SITE_ORIGIN}/#organization`,
-			name: "Double Win Marketing HK Limited",
-			alternateName: ["2xWin", "Double Win Marketing"],
-			url: `${SITE_ORIGIN}/`,
-		},
+		author: authorPerson(),
 		publisher: { "@id": `${SITE_ORIGIN}/#organization` },
 		mainEntityOfPage: {
 			"@type": "WebPage",

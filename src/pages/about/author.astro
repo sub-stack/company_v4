@@ -1,0 +1,48 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { withBase } from '../../utils/withBase';
+import { PHONE_DIGITS, PHONE_DISPLAY, authorPerson, canonicalUrl, jsonLd } from '../../utils/seo';
+
+const profile = {
+	"@context": "https://schema.org",
+	"@type": "ProfilePage",
+	url: canonicalUrl(Astro.url.pathname),
+	inLanguage: "zh-HK",
+	mainEntity: authorPerson(),
+};
+---
+
+<Layout
+	title="作者：Jacky Ma"
+	description="Double Win Marketing（2xWin）Blog 作者 Jacky Ma 簡介同聯絡方法。職位跟品牌使命頁嘅創辦人。WhatsApp +852 5223 2817。"
+>
+	<script type="application/ld+json" set:html={jsonLd(profile)} />
+	<section class="pt-32 pb-24 bg-white min-h-screen">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+			<Breadcrumbs items={[
+				{ name: '首頁', path: '/' },
+				{ name: '作者：Jacky Ma', path: '/about/author' },
+			]} />
+			<div class="neo-brutalism-card p-8 md:p-12 bg-white">
+				<h1 class="font-display font-black text-4xl md:text-5xl mb-4 text-charcoal">Jacky Ma</h1>
+				<p class="text-lg font-bold text-charcoal/80 mb-8">Double Win Marketing（2xWin）創辦人</p>
+				<div class="space-y-6 text-lg text-charcoal/80 leading-relaxed">
+					<p>
+						Jacky Ma 係 Double Win Marketing（2xWin）創辦人，亦係呢個 Blog 嘅作者。<a href={withBase('/about/mission')} class="font-bold text-hot-pink underline hover:text-charcoal">品牌使命</a>頁寫明，創辦人有廣告行業經驗，見過中小企老闆因為唔識技術，被唔負責任嘅 Agency 呃錢、呃時間，所以先創立 2xWin，用透明方式做 Meta 廣告。
+					</p>
+					<p>
+						首頁客戶分享入面，有客人直接提到 Jacky，講同佢合作落廣告。Blog 將帳戶權限、預算、報告同落地頁呢類可以自己核對嘅做法寫出嚟。網站公開嘅服務係<a href={withBase('/services/meta-ads')} class="font-bold text-hot-pink underline hover:text-charcoal">Meta 廣告投放</a>。
+					</p>
+					<p>
+						<a href={withBase('/insights/blog')} class="font-bold text-hot-pink underline hover:text-charcoal">睇全部 Blog 文章</a>
+					</p>
+				</div>
+				<h2 class="font-display font-black text-2xl mt-10 mb-4 text-charcoal">聯絡</h2>
+				<p class="text-lg text-charcoal/80">
+					WhatsApp：<a href={`https://wa.me/${PHONE_DIGITS}`} target="_blank" rel="noopener noreferrer" class="font-bold text-hot-pink underline hover:text-charcoal">{PHONE_DISPLAY}</a>
+				</p>
+			</div>
+		</div>
+	</section>
+</Layout>
