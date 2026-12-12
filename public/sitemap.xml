@@ -51,6 +51,12 @@
   </url>
 
   <url>
+    <loc>https://www.2xwin.com.hk/services/meta-ads-agency-faq</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://www.2xwin.com.hk/about/mission</loc>
     <changefreq>never</changefreq>
     <priority>0.7</priority>

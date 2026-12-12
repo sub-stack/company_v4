@@ -1,0 +1,159 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import whatsapp from '../../assets/img/whatsapp.png';
+import { faqPageSchema, jsonLd } from '../../utils/seo';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const pageTitle = '搵 Meta 廣告代理之前，客人最常問嘅 10 條問題';
+const pageDescription =
+	'Meta 廣告代理收費幾多？要唔要簽約？使唔使俾密碼？保證有查詢嗎？2xWin 整理客人最常問嘅問題：服務費每月 HK$3,800 起、唔抽佣、唔綁約、帳戶自己睇，先免費診斷。';
+
+const whatsappHref =
+	'https://api.whatsapp.com/send/?phone=85252232817&text=%E6%83%B3%E6%9F%A5%E8%A9%A2%E3%80%8C%E7%B7%9A%E4%B8%8A%E5%BB%A3%E5%91%8A%E3%80%8D%E6%9C%8D%E5%8B%99&type=phone_number&app_absent=0';
+
+const questions = [
+	{
+		title: '1. 服務費幾多？廣告費包唔包？',
+		text: '服務費每月 HK$3,800 起，固定服務費，唔抽佣。廣告費同服務費分開：廣告費係俾 Meta 嘅，服務費係俾我哋嘅，兩樣一開始就講清楚。實際服務費睇行業同你而家嘅廣告情況，先免費診斷，睇清楚先講實數。',
+	},
+	{
+		title: '2. 要簽幾耐合約？可唔可以逐個月俾？',
+		text: '唔使簽長約。我哋唔綁合約，單月收費，月月清，唔啱隨時停。',
+	},
+	{
+		title: '3. 保證有查詢或者有單嗎？',
+		text: '唔保證。邊間公司保證有單，你反而要小心。廣告成效睇你嘅產品、價錢、素材同覆客速度。我哋做嘅係設定好受眾同查詢目標，帳戶透明俾你自己睇數字，唔係包單。',
+	},
+	{
+		title: '4. 廣告費使咗去邊，我睇唔睇到？',
+		text: '睇到。廣告帳戶自己睇，廣告費、查詢數量同每查詢成本，你隨時入後台查，唔使等我哋交截圖報告。',
+	},
+	{
+		title: '5. 係咪要俾 IG 或者專頁密碼你？',
+		text: '唔使。只需要加權限，開始合作時我哋會教你點加。帳戶始終係你自己嘅，密碼唔好俾任何人。',
+	},
+	{
+		title: '6. 素材同文案邊個做？',
+		text: '我哋會先同你夾賣點同標題方向，你確認後先做文案同圖。好素材嘅關鍵係第一眼切中客人需求，唔係淨係靚。行咗一段時間成效跌，通常係素材疲勞，換新素材就得。',
+	},
+	{
+		title: '7. 每月廣告預算要預幾多？',
+		text: '冇統一數字，要睇行業、地區同你每單毛利。預算加一倍，查詢唔會自動加一倍；要睇查詢成本同質素，先決定加定收。免費診斷時可以一齊計你盤數。',
+	},
+	{
+		title: '8. 我自己喺 IG 落廣告，同搵代理有咩分別？',
+		text: '自己用 Boosting 推帖，就像喺街派傳單，簡單粗暴，但無法精確篩選人群，買到曝光買唔到查詢。喺廣告管理員落廣告，可以設定受眾、地區、年齡，同以 WhatsApp 對話做目標，先至係為查詢而設。',
+	},
+	{
+		title: '9. 查詢嚟到，邊個覆？',
+		text: '廣告會直接帶查詢入你嘅 WhatsApp，覆客同跟進由你自己團隊做。覆得快慢好影響成交，隔幾個鐘先覆，客人可能已經問咗第二間。',
+	},
+	{
+		title: '10. 冇網站，落唔落到廣告？',
+		text: '落到。WhatsApp 查詢廣告唔一定要有網站先開始。有網站就多一個承接位置，冇就先用專頁同 WhatsApp 接查詢。',
+	},
+];
+
+const faqs = [
+	{
+		question: '2xWin 服務費幾多？廣告費包唔包？',
+		answer:
+			'服務費每月 HK$3,800 起，固定服務費，唔抽佣。廣告費同服務費分開，廣告費俾 Meta，服務費俾 2xWin。先免費診斷，睇清楚先講實數。',
+	},
+	{
+		question: '要簽幾耐合約？可唔可以逐個月俾？',
+		answer: '唔使簽長約，唔綁合約，單月收費，月月清，唔啱隨時停。',
+	},
+	{
+		question: '保證有查詢或者有單嗎？',
+		answer:
+			'唔保證。廣告成效睇產品、價錢、素材同覆客速度。2xWin 設定好受眾同 WhatsApp 查詢目標，帳戶透明俾你自己睇數字。',
+	},
+	{
+		question: '廣告費使咗去邊，我睇唔睇到？',
+		answer: '睇到。廣告帳戶自己睇，廣告費、查詢數量同每查詢成本隨時入後台查。',
+	},
+	{
+		question: '係咪要俾 IG 或者專頁密碼你？',
+		answer: '唔使，只需要加權限，開始合作時會教你點加。帳戶始終係你自己嘅。',
+	},
+	{
+		question: '素材同文案邊個做？',
+		answer: '先夾賣點同標題方向，確認後先做文案同圖。成效跌通常係素材疲勞，換新素材。',
+	},
+	{
+		question: '每月廣告預算要預幾多？',
+		answer: '冇統一數字，睇行業、地區同每單毛利。加預算唔保證查詢按比例增加，要睇查詢成本同質素。',
+	},
+	{
+		question: '自己喺 IG 落廣告同搵代理有咩分別？',
+		answer: 'Boosting 推帖買到曝光，無法精確篩選人群；廣告管理員可以設定受眾、地區同 WhatsApp 對話目標，為查詢而設。',
+	},
+	{
+		question: '查詢嚟到邊個覆？',
+		answer: '廣告帶查詢入你嘅 WhatsApp，覆客跟進由你自己團隊做，覆得快慢影響成交。',
+	},
+	{
+		question: '冇網站落唔落到廣告？',
+		answer: '落到，WhatsApp 查詢廣告唔一定要有網站先開始。',
+	},
+];
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+	<script type="application/ld+json" set:html={jsonLd(faqPageSchema(faqs))} />
+
+	<section class="pt-32 pb-20 bg-electric-yellow/10 border-b-4 border-black">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<Breadcrumbs
+				items={[
+					{ name: '首頁', path: '/' },
+					{ name: '服務', path: '/services/meta-ads' },
+					{ name: '客人最常問', path: '/services/meta-ads-agency-faq' },
+				]}
+			/>
+			<div class="max-w-4xl">
+				<h1 class="font-display font-black text-4xl md:text-6xl leading-[1.15] mb-8 reveal">
+					搵 Meta 廣告代理之前，<br />
+					<span class="bg-electric-yellow px-2 text-charcoal">客人最常問嘅 10 條問題</span>
+				</h1>
+				<p class="text-xl md:text-2xl text-charcoal/80 leading-relaxed reveal">
+					以下係中小企老闆搵我哋之前最常問嘅問題，我哋照實答，唔誇大、唔保證。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+			{questions.map((item) => (
+				<div class="neo-brutalism-card p-6 md:p-8 reveal">
+					<h2 class="font-display font-black text-2xl md:text-3xl mb-4">{item.title}</h2>
+					<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed">{item.text}</p>
+				</div>
+			))}
+
+			<div class="reveal">
+				<h2 class="font-display font-black text-3xl md:text-4xl mb-6">點開始？</h2>
+				<p class="text-lg md:text-xl text-charcoal/90 leading-relaxed">
+					先免費診斷：我哋睇一次你而家嘅廣告帳戶、受眾同文案，講清楚問題喺邊，你先決定合唔合作。唔綁約、唔抽佣、帳戶自己睇。
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-24 bg-aqua-mint border-y-4 border-black">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<p class="text-xl md:text-2xl text-charcoal/90 leading-relaxed reveal">
+				想知你嘅廣告點解有曝光冇查詢？WhatsApp 我哋做免費診斷。
+			</p>
+			<div class="flex justify-center reveal mt-12">
+				<a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="neo-brutalism-button bg-charcoal text-white text-xl py-5 px-8 flex items-center space-x-4">
+					<Image src={whatsapp} alt="WhatsApp" class="w-8 h-8" />
+					<span>WhatsApp 我哋做免費診斷</span>
+				</a>
+			</div>
+		</div>
+	</section>
+</Layout>
